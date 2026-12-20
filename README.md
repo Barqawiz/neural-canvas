@@ -85,12 +85,12 @@ npx shadcn@latest add https://barqawiz.github.io/neural-canvas/r/neural-canvas.j
 
 ## Under the Hood
 
-Unlike generic particle backgrounds, each mode renders a real machine learning or multi-agent topology:
+Unlike generic particle backgrounds, each mode renders a real machine learning or multi-agent flow:
 
-- **`01` Loss Manifold (`manifold`):** Evaluates a 2D Gaussian-mixture loss landscape `L(θ)` with real-time Marching Squares contour extraction and momentum Stochastic Gradient Descent (SGD) particles stepping into the lowest-error valley as your pointer moves.
-- **`02` Multi-Agent DAG (`dag`):** Models a 5-stage forward Directed Acyclic Graph (`[3, 4, 5, 4, 2]`) with spring-tethered nodes and cubic Bezier signal routing.
-- **`03` Agent Consensus Ring (`ensemble`):** Models six specialist agent clusters cross-checking signals around a central verification hub, inspired by peer-reviewed IEEE clinical AI research.
-- **Automatic Text Protection:** Measures your `protectSelectors` elements via `ResizeObserver` and applies a smooth spatial alpha envelope (`textEnvelopeFactor`) so lines soften behind typography automatically.
+- **`01` Loss Manifold (`manifold`):** Draws a 2D loss surface `L(θ)` with momentum Stochastic Gradient Descent (SGD) particles stepping downhill into the lowest-error valley as your pointer moves.
+- **`02` Multi-Agent DAG (`dag`):** Models a 5-stage Directed Acyclic Graph (DAG) pipeline where signals move forward from input through parallel specialist agents, evaluation checks, and output.
+- **`03` Agent Consensus Ring (`ensemble`):** Connects six specialist agent groups around a central verification hub to cross-check signals, inspired by peer-reviewed IEEE clinical AI research.
+- **Automatic Text Protection:** Detects your headline and text elements (`protectSelectors`) and lowers animation opacity right behind them so text stays sharp and readable.
 
 ## Configuration Options
 

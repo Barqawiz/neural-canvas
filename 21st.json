@@ -1,10 +1,18 @@
 {
   "name": "neural-canvas",
   "title": "Neural Canvas",
-  "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
+  "description": "Give your hero section a story. Add a beautiful animation to your website header where every movement means something in data science: watch a model learn as it rolls downhill to its best answer, see AI agents pass work to each other, and watch them check one another until they agree. Visitors can open How it works to see the meaning behind each scene, and your headline always stays easy to read.",
   "license": "MIT",
   "website": "https://barqawiz.github.io/neural-canvas/",
   "repository": "https://github.com/Barqawiz/neural-canvas",
   "registry": "https://barqawiz.github.io/neural-canvas/r/neural-canvas.json",
-  "tags": ["canvas", "ai", "machine-learning", "multi-agent", "dag", "hero-background"]
+  "tags": [
+    "hero",
+    "background",
+    "ai",
+    "data-science",
+    "agents",
+    "animation",
+    "canvas"
+  ]
 }

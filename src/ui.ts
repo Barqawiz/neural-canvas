@@ -75,7 +75,7 @@ export const DEFAULT_MODE_CONFIG: Record<ManifoldMode, Required<Omit<ModeItemCon
 };
 
 export const DEFAULT_REPO_URL = 'https://github.com/Barqawiz/neural-canvas';
-export const DEFAULT_REPO_LABEL = 'Animation module · github.com/Barqawiz/neural-canvas ↗';
+export const DEFAULT_REPO_LABEL = 'neural-canvas · github.com/Barqawiz/neural-canvas ↗';
 
 /**
  * Normalizes the enabled modes config and strictly guarantees at least 1 visible mode.
@@ -211,7 +211,7 @@ html[data-surface="lab"], html[data-theme="dark"], html.dark {
   display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
   color: var(--mc-soft); transition: max-width 0.5s ease, opacity 0.32s ease;
 }
-.mc-tuner.open .mc-slip { max-width: 0 !important; opacity: 0 !important; transition: max-width 0.16s ease, opacity 0.1s ease; }
+.mc-tuner.open .mc-slip { display: none; }
 .mc-tuner.peeking .mc-slip { max-width: 150px; opacity: 1; }
 @media (hover: hover) {
   .mc-tuner:not(.open) .mc-trigger:hover .mc-slip { max-width: 150px; opacity: 1; }

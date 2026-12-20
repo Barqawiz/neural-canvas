@@ -1,6 +1,6 @@
 {
   "name": "neural-canvas",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
   "keywords": [
     "animated-background",
@@ -91,7 +91,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test test/core.test.mjs",
+    "test": "npm run build && node --test test/core.test.mjs test/react.test.mjs",
     "prepublishOnly": "npm test"
   },
   "devDependencies": {

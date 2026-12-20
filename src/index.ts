@@ -129,10 +129,13 @@ export function createNeuralCanvas(
       core.setMode(next);
     },
     setOptions(next: Partial<NeuralCanvasOptions>) {
+      const hasExplicitMode = next.mode !== undefined;
       opts = { ...opts, ...next };
-      enabledModes = resolveEnabledModes(opts.modes, opts.mode || core.getMode());
+      enabledModes = resolveEnabledModes(opts.modes, hasExplicitMode ? opts.mode : core.getMode());
+      const { mode: _savedMode, ...coreOpts } = opts;
       core.setCoreOptions({
-        ...opts,
+        ...coreOpts,
+        ...(hasExplicitMode ? { mode: next.mode } : {}),
         allowedModes: enabledModes,
         onModeChange: m => {
           ui?.sync(m);

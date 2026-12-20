@@ -24,6 +24,15 @@ export interface NeuralCanvasProps extends Omit<NeuralCanvasOptions, 'container'
 
 export type ManifoldCanvasProps = NeuralCanvasProps;
 
+function serializeOtherOptions(options: Omit<NeuralCanvasOptions, 'container'>): string {
+  const { mode: _mode, ...rest } = options;
+  try {
+    return JSON.stringify(rest);
+  } catch {
+    return String(Date.now());
+  }
+}
+
 export function NeuralCanvas({
   className,
   style,
@@ -33,11 +42,16 @@ export function NeuralCanvas({
 }: NeuralCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<NeuralCanvasInstance | null>(null);
+  const otherOptionsKey = serializeOtherOptions(options);
+  const prevModeRef = useRef<ManifoldMode | undefined>(options.mode);
+  const prevOtherOptionsKeyRef = useRef<string>(otherOptionsKey);
 
   useEffect(() => {
     if (!hostRef.current) return;
     const inst = createNeuralCanvas(hostRef.current, options);
     instanceRef.current = inst;
+    prevModeRef.current = options.mode;
+    prevOtherOptionsKeyRef.current = otherOptionsKey;
     onReady?.(inst);
     return () => {
       inst.destroy();
@@ -46,26 +60,23 @@ export function NeuralCanvas({
   }, []);
 
   useEffect(() => {
-    instanceRef.current?.setOptions(options);
-  }, [
-    options.mode,
-    options.modes,
-    options.showSettings,
-    options.showHowTo,
-    options.theme,
-    options.colors,
-    options.protectSelectors,
-    options.protectStrength,
-    options.protectPadding,
-    options.protectMaxWidthRatio,
-    options.interactive,
-    options.speed,
-    options.contourOpacity,
-    options.reducedMotion,
-    options.storageKey,
-    options.modeConfig,
-    options.howToConfig
-  ]);
+    const inst = instanceRef.current;
+    if (!inst) return;
+
+    const modeChanged = options.mode !== prevModeRef.current;
+    const otherChanged = otherOptionsKey !== prevOtherOptionsKeyRef.current;
+    if (!modeChanged && !otherChanged) return;
+
+    prevModeRef.current = options.mode;
+    prevOtherOptionsKeyRef.current = otherOptionsKey;
+
+    if (modeChanged) {
+      inst.setOptions(options);
+    } else {
+      const { mode: _mode, ...otherOptions } = options;
+      inst.setOptions(otherOptions);
+    }
+  }, [options.mode, otherOptionsKey]);
 
   return (
     <div

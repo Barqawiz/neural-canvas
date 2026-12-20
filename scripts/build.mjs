@@ -133,6 +133,9 @@ writeFileSync(
   ) + '\n'
 );
 
+// Copy the flat registry index so shadcn can resolve registry.json next to the item
+copyFileSync(resolve(root, 'registry.json'), resolve(docsRegistryDir, 'registry.json'));
+
 // 7. Report sizes and enforce <5 KB gzipped budget on core engine
 const targets = ['core.mjs', 'neural-canvas.mjs', 'neural-canvas.min.js', 'react.mjs'];
 for (const name of targets) {

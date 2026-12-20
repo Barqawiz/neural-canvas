@@ -1,5 +1,15 @@
 # neural-canvas
 
+<p align="center">
+  <a href="https://barqawiz.github.io/neural-canvas/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-light.png" />
+      <img alt="neural-canvas interactive AI and ML hero backgrounds" src="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-light.png" width="100%" />
+    </picture>
+  </a>
+</p>
+
 [![npm version](https://img.shields.io/npm/v/neural-canvas?style=flat-square)](https://www.npmjs.com/package/neural-canvas)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/npm/neural-canvas/badge)](https://www.jsdelivr.com/package/npm/neural-canvas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/Barqawiz/neural-canvas/blob/main/LICENSE)

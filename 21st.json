@@ -1,0 +1,10 @@
+{
+  "name": "manifold-canvas",
+  "title": "Manifold Canvas",
+  "description": "Zero-dependency HTML5 Canvas hero background running Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with automatic headline protection.",
+  "license": "MIT",
+  "website": "https://barqawiz.github.io/manifold-canvas/",
+  "repository": "https://github.com/Barqawiz/manifold-canvas",
+  "registry": "https://barqawiz.github.io/manifold-canvas/r/manifold-canvas.json",
+  "tags": ["canvas", "machine-learning", "gradient-descent", "dag", "background", "hero"]
+}

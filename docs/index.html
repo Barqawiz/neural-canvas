@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>manifold-canvas · Interactive ML &amp; Graph Header Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='7' fill='none' stroke='%237CA8D8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23E87246'/%3E%3C/svg%3E" />
+  <meta name="description" content="Zero-dependency HTML5 Canvas header module running Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with automatic DOM text protection." />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F2EC;
+      --card: #FAF9F5;
+      --surface-2: #ECE9E0;
+      --ink: #181715;
+      --ink-soft: #4F4D46;
+      --ink-muted: #7C786F;
+      --line: #E0DDD4;
+      --line-strong: #C9C4B8;
+      --accent-primary: #1E436E;
+      --accent-primary-soft: rgba(30, 67, 110, 0.09);
+      --accent-terra: #C2410C;
+      --sim-glass: rgba(250, 249, 245, 0.84);
+      --heading: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-surface="lab"] {
+      --bg: #121211;
+      --card: #1A1A18;
+      --surface-2: #23221F;
+      --ink: #F2EFE9;
+      --ink-soft: #B5B0A6;
+      --ink-muted: #7D7970;
+      --line: #2C2B28;
+      --line-strong: #3E3C37;
+      --accent-primary: #7CA8D8;
+      --accent-primary-soft: rgba(124, 168, 216, 0.14);
+      --accent-terra: #E87246;
+      --sim-glass: rgba(26, 26, 24, 0.84);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    a { color: var(--accent-primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 22px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-terra);
+    }
+
+    .brand-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .pill-btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Live Hero Stage */
+    .stage {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--bg);
+      padding: 64px 36px 54px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+    }
+
+    .stage-copy {
+      max-width: 560px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-terra);
+      margin-bottom: 10px;
+    }
+
+    .stage h1 {
+      font-family: var(--heading);
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    .stage h1 span { color: var(--accent-primary); }
+
+    .stage p {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    .stage-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    /* Optional Text-Shield Bounding Box Visualizer */
+    .shield-overlay {
+      position: absolute;
+      border: 1.5px dashed var(--accent-terra);
+      background: rgba(194, 65, 12, 0.04);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 3;
+      display: none;
+    }
+
+    .shield-overlay.visible { display: block; }
+
+    .shield-tag {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent-terra);
+      background: var(--card);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    /* Workbench Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .workbench { grid-template-columns: 1fr; }
+      .stage { padding: 58px 22px 40px; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title h2 {
+      font-family: var(--heading);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .panel-title span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .ctrl-group { margin-bottom: 15px; }
+    .ctrl-group:last-child { margin-bottom: 0; }
+
+    .ctrl-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    .mode-checks, .ui-checks, .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      margin: 0;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .check-pill.locked {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .preset-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--ink);
+      background: var(--accent-primary-soft);
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .color-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .color-row input[type="color"] {
+      width: 26px;
+      height: 22px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .sliders { grid-template-columns: 1fr; }
+    }
+
+    .slider-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* Code Generator Tabs */
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .code-tab {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .code-tab.active {
+      border-color: var(--accent-primary);
+      color: var(--ink);
+      background: var(--accent-primary-soft);
+    }
+
+    .code-wrap {
+      position: relative;
+      background: #141413;
+      color: #F2EFE9;
+      border: 1px solid #2C2B28;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-code-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #3E3C37;
+      background: #23221F;
+      color: #F2EFE9;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover { border-color: #7CA8D8; }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>manifold-canvas</span>
+        <span class="brand-meta">Zero-Dep · Core &lt;5 KB gz · MIT</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="btn-open-howto">? How It Works</button>
+        <button type="button" class="pill-btn" id="btn-pulse">Pulse Ripple</button>
+        <button type="button" class="pill-btn" id="btn-theme">Graphite Lab</button>
+        <a class="pill-btn primary" href="https://github.com/Barqawiz/manifold-canvas" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </header>
+
+    <!-- Live Interactive Hero Stage -->
+    <section class="stage" id="demo-hero">
+      <div class="shield-overlay" id="shield-overlay" aria-hidden="true">
+        <span class="shield-tag">textEnvelopeFactor · Protected DOM Zone</span>
+      </div>
+      <div class="stage-copy">
+        <span class="eyebrow">Real ML &amp; Graph Topologies on 2D Canvas</span>
+        <h1 id="demo-h1">Mathematical hero backgrounds that <span>protect typography.</span></h1>
+        <p data-manifold-protect>
+          Switch between Marching-Squares SGD loss contours, 5-stage forward DAG pipelines, and 6-cluster consensus rings. Move your pointer across the canvas or click empty space to trigger a wave.
+        </p>
+        <div class="stage-badges" data-manifold-ignore>
+          <span class="chip">01 · Loss Manifold ∇L(θ)</span>
+          <span class="chip">02 · Staged DAG</span>
+          <span class="chip">03 · Consensus Ring</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parameter Playground & Live Code Generator -->
+    <div class="workbench">
+      <div class="panel">
+        <div class="panel-title">
+          <h2>Interactive Configuration</h2>
+          <span>Updates live at 60 fps</span>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Enabled Topologies (01, 02, 03)</span>
+            <span>Min 1 visible enforced</span>
+          </div>
+          <div class="mode-checks" id="mode-checks">
+            <label class="check-pill"><input type="checkbox" value="manifold" checked /> 01 Loss Manifold</label>
+            <label class="check-pill"><input type="checkbox" value="dag" checked /> 02 Staged DAG</label>
+            <label class="check-pill"><input type="checkbox" value="ensemble" checked /> 03 Consensus Ring</label>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Header Controls &amp; Inspection</span>
+            <span>Toggle UI elements</span>
+          </div>
+          <div class="ui-checks">
+            <label class="check-pill"><input type="checkbox" id="chk-settings" checked /> Show Settings Pill</label>
+            <label class="check-pill"><input type="checkbox" id="chk-howto" checked /> Show How-To Popup</label>
+            <label class="check-pill"><input type="checkbox" id="chk-interactive" checked /> Pointer Physics</label>
+            <label class="check-pill"><input type="checkbox" id="chk-shield" /> Show Text Shield Box</label>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Color Palette</span>
+            <span>Auto-adapts or custom hex</span>
+          </div>
+          <div class="preset-btns" id="preset-btns">
+            <button type="button" class="preset-btn active" data-preset="auto">Theme Default</button>
+            <button type="button" class="preset-btn" data-preset="forest">Forest &amp; Ochre</button>
+            <button type="button" class="preset-btn" data-preset="mono">Graphite Mono</button>
+          </div>
+          <div class="color-row">
+            <label>Primary <input type="color" id="col-primary" value="#1e436e" /></label>
+            <label>Accent <input type="color" id="col-accent" value="#c2410c" /></label>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Simulation Parameters</span>
+            <span>Real-time tuning</span>
+          </div>
+          <div class="sliders">
+            <div class="slider-box">
+              <div class="slider-head"><span>Speed</span><strong id="val-speed">1.0x</strong></div>
+              <input type="range" id="rng-speed" min="0.2" max="2.2" step="0.1" value="1.0" />
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>Contours</span><strong id="val-contour">1.0</strong></div>
+              <input type="range" id="rng-contour" min="0" max="1.8" step="0.1" value="1.0" />
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>Text Shield</span><strong id="val-shield">0.44</strong></div>
+              <input type="range" id="rng-shield" min="0.1" max="1.0" step="0.02" value="0.44" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h2>Copy-Paste Integration</h2>
+          <span>Reflects active settings</span>
+        </div>
+
+        <div class="code-tabs" id="code-tabs">
+          <button type="button" class="code-tab active" data-tab="esm">ESM / npm</button>
+          <button type="button" class="code-tab" data-tab="cdn">CDN &lt;script&gt;</button>
+          <button type="button" class="code-tab" data-tab="react">React</button>
+          <button type="button" class="code-tab" data-tab="shadcn">shadcn CLI</button>
+        </div>
+
+        <div class="code-wrap">
+          <button type="button" class="copy-code-btn" id="btn-copy-code">Copy</button>
+          <pre id="code-output"></pre>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Created by <a href="https://ahmadai.com" target="_blank" rel="noopener">Ahmad Albarqawi</a> · MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/Barqawiz/manifold-canvas" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a href="https://www.intellinode.ai" target="_blank" rel="noopener">IntelliNode ↗</a>
+        <a href="https://ieeexplore.ieee.org/document/11177136" target="_blank" rel="noopener">IEEE Paper ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { createManifoldCanvas } from './dist/manifold-canvas.mjs';
+
+    const state = {
+      modes: ['manifold', 'dag', 'ensemble'],
+      showSettings: true,
+      showHowTo: true,
+      interactive: true,
+      preset: 'auto',
+      customColors: null,
+      speed: 1.0,
+      contourOpacity: 1.0,
+      protectStrength: 0.44,
+      codeTab: 'esm'
+    };
+
+    const PRESETS = {
+      auto: null,
+      forest: { primary: '#1f5c48', accent: '#b86b1b' },
+      mono: { primary: '#575653', accent: '#181715' }
+    };
+
+    const instance = createManifoldCanvas('#demo-hero', {
+      mode: 'manifold',
+      modes: state.modes,
+      showSettings: true,
+      showHowTo: true,
+      protectSelectors: ['h1', '[data-manifold-protect]'],
+      onModeChange: () => renderCode()
+    });
+
+    const shieldEl = document.getElementById('shield-overlay');
+    const chkShield = document.getElementById('chk-shield');
+
+    function updateShieldOverlay() {
+      if (!chkShield.checked) {
+        shieldEl.classList.remove('visible');
+        return;
+      }
+      const b = instance.getTextShieldBounds();
+      if (!b) {
+        shieldEl.classList.remove('visible');
+        return;
+      }
+      shieldEl.classList.add('visible');
+      shieldEl.style.left = Math.max(0, b.x1 - 8) + 'px';
+      shieldEl.style.top = Math.max(0, b.y1 - 8) + 'px';
+      shieldEl.style.width = (b.x2 - b.x1 + 16) + 'px';
+      shieldEl.style.height = (b.y2 - b.y1 + 16) + 'px';
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(updateShieldOverlay));
+
+    // Theme toggle
+    const themeBtn = document.getElementById('btn-theme');
+    themeBtn.addEventListener('click', () => {
+      const isLab = document.documentElement.dataset.surface === 'lab';
+      if (isLab) {
+        delete document.documentElement.dataset.surface;
+        themeBtn.textContent = 'Graphite Lab';
+      } else {
+        document.documentElement.dataset.surface = 'lab';
+        themeBtn.textContent = 'Warm Paper';
+      }
+    });
+
+    document.getElementById('btn-open-howto').addEventListener('click', () => {
+      if (!state.showHowTo) {
+        state.showHowTo = true;
+        document.getElementById('chk-howto').checked = true;
+        syncInstance();
+      }
+      instance.openHowTo();
+    });
+
+    document.getElementById('btn-pulse').addEventListener('click', () => instance.pulse());
+
+    // Mode checkboxes with minimum-1-visible lock
+    const modeInputs = Array.from(document.querySelectorAll('#mode-checks input[type="checkbox"]'));
+    function syncModeLocks() {
+      const checked = modeInputs.filter(i => i.checked);
+      modeInputs.forEach(input => {
+        const lock = checked.length === 1 && input.checked;
+        input.disabled = lock;
+        input.parentElement.classList.toggle('locked', lock);
+      });
+    }
+
+    modeInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        const next = modeInputs.filter(i => i.checked).map(i => i.value);
+        if (!next.length) {
+          input.checked = true;
+          return;
+        }
+        state.modes = next;
+        syncModeLocks();
+        syncInstance();
+      });
+    });
+
+    document.getElementById('chk-settings').addEventListener('change', e => {
+      state.showSettings = e.target.checked;
+      syncInstance();
+    });
+
+    document.getElementById('chk-howto').addEventListener('change', e => {
+      state.showHowTo = e.target.checked;
+      syncInstance();
+    });
+
+    document.getElementById('chk-interactive').addEventListener('change', e => {
+      state.interactive = e.target.checked;
+      syncInstance();
+    });
+
+    chkShield.addEventListener('change', updateShieldOverlay);
+
+    // Color presets and pickers
+    const colPri = document.getElementById('col-primary');
+    const colAcc = document.getElementById('col-accent');
+    const presetBtns = Array.from(document.querySelectorAll('#preset-btns .preset-btn'));
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach(b => b.classList.toggle('active', b === btn));
+        state.preset = btn.dataset.preset;
+        state.customColors = PRESETS[state.preset] ? { ...PRESETS[state.preset] } : null;
+        if (state.customColors) {
+          colPri.value = state.customColors.primary;
+          colAcc.value = state.customColors.accent;
+        }
+        syncInstance();
+      });
+    });
+
+    function onColorPick() {
+      presetBtns.forEach(b => b.classList.remove('active'));
+      state.customColors = { primary: colPri.value, accent: colAcc.value };
+      syncInstance();
+    }
+    colPri.addEventListener('input', onColorPick);
+    colAcc.addEventListener('input', onColorPick);
+
+    // Sliders
+    document.getElementById('rng-speed').addEventListener('input', e => {
+      state.speed = parseFloat(e.target.value);
+      document.getElementById('val-speed').textContent = state.speed.toFixed(1) + 'x';
+      syncInstance();
+    });
+
+    document.getElementById('rng-contour').addEventListener('input', e => {
+      state.contourOpacity = parseFloat(e.target.value);
+      document.getElementById('val-contour').textContent = state.contourOpacity.toFixed(1);
+      syncInstance();
+    });
+
+    document.getElementById('rng-shield').addEventListener('input', e => {
+      state.protectStrength = parseFloat(e.target.value);
+      document.getElementById('val-shield').textContent = state.protectStrength.toFixed(2);
+      syncInstance();
+    });
+
+    function syncInstance() {
+      instance.setOptions({
+        modes: state.modes,
+        showSettings: state.showSettings,
+        showHowTo: state.showHowTo,
+        interactive: state.interactive,
+        colors: state.customColors || undefined,
+        speed: state.speed,
+        contourOpacity: state.contourOpacity,
+        protectStrength: state.protectStrength
+      });
+      updateShieldOverlay();
+      renderCode();
+    }
+
+    function buildConfigSnippet() {
+      const lines = [`  mode: '${instance.getMode()}'`];
+      if (state.modes.length < 3) {
+        lines.push(`  modes: [${state.modes.map(m => `'${m}'`).join(', ')}]`);
+      }
+      if (!state.showSettings) lines.push(`  showSettings: false`);
+      if (!state.showHowTo) lines.push(`  showHowTo: false`);
+      if (!state.interactive) lines.push(`  interactive: false`);
+      if (state.customColors) {
+        lines.push(`  colors: { primary: '${state.customColors.primary}', accent: '${state.customColors.accent}' }`);
+      }
+      if (state.speed !== 1) lines.push(`  speed: ${state.speed}`);
+      if (state.contourOpacity !== 1) lines.push(`  contourOpacity: ${state.contourOpacity}`);
+      if (state.protectStrength !== 0.44) lines.push(`  protectStrength: ${state.protectStrength}`);
+      lines.push(`  protectSelectors: ['h1', 'p']`);
+      return `{\n${lines.join(',\n')}\n}`;
+    }
+
+    function renderCode() {
+      const cfg = buildConfigSnippet();
+      const out = document.getElementById('code-output');
+      if (state.codeTab === 'esm') {
+        out.textContent = `npm install manifold-canvas\n\nimport { createManifoldCanvas } from 'manifold-canvas';\n\nconst sim = createManifoldCanvas('#hero', ${cfg});`;
+      } else if (state.codeTab === 'cdn') {
+        out.textContent = `<script src="https://cdn.jsdelivr.net/npm/manifold-canvas@latest/dist/manifold-canvas.min.js"><\/script>\n<script>\n  ManifoldCanvas.create('#hero', ${cfg});\n<\/script>`;
+      } else if (state.codeTab === 'react') {
+        const modesProp = state.modes.length < 3 ? `\n      modes={[${state.modes.map(m => `'${m}'`).join(', ')}]}` : '';
+        const setProp = !state.showSettings ? `\n      showSettings={false}` : '';
+        const howProp = !state.showHowTo ? `\n      showHowTo={false}` : '';
+        out.textContent = `import { ManifoldCanvas } from 'manifold-canvas/react';\n\nexport function Hero() {\n  return (\n    <ManifoldCanvas\n      mode="${instance.getMode()}"${modesProp}${setProp}${howProp}\n      protectSelectors={['h1', 'p']}\n    >\n      <h1>Your Headline</h1>\n      <p>Readable hero copy over live contours.</p>\n    </ManifoldCanvas>\n  );\n}`;
+      } else {
+        out.textContent = `npx shadcn@latest add https://barqawiz.github.io/manifold-canvas/r/manifold-canvas.json`;
+      }
+    }
+
+    document.querySelectorAll('#code-tabs .code-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#code-tabs .code-tab').forEach(t => t.classList.toggle('active', t === tab));
+        state.codeTab = tab.dataset.tab;
+        renderCode();
+      });
+    });
+
+    document.getElementById('btn-copy-code').addEventListener('click', e => {
+      const btn = e.currentTarget;
+      navigator.clipboard?.writeText(document.getElementById('code-output').textContent || '').then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+      });
+    });
+
+    syncModeLocks();
+    renderCode();
+  </script>
+</body>
+</html>

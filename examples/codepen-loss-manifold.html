@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marching-Squares SGD Loss Manifold · manifold-canvas</title>
+  <style>
+    body { margin: 0; background: #F4F2EC; color: #181715; font-family: system-ui, sans-serif; }
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 0 8vw; overflow: hidden; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .copy { position: relative; z-index: 1; max-width: 520px; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; }
+    p { font-size: 16px; line-height: 1.55; color: #4F4D46; margin: 0; }
+  </style>
+</head>
+<body>
+  <section class="hero" id="hero">
+    <canvas id="cvs"></canvas>
+    <div class="copy">
+      <h1 id="title">Stochastic Gradient Descent on HTML5 Canvas</h1>
+      <p id="sub">Move your pointer to shift the minimum-loss basin L(θ). Contours soften automatically behind headline text.</p>
+    </div>
+  </section>
+  <script>
+    // Standalone Marching-Squares Loss Manifold excerpt from github.com/Barqawiz/manifold-canvas
+    const cvs = document.getElementById('cvs'), hero = document.getElementById('hero'), ctx = cvs.getContext('2d');
+    const WELLS = [[0.6,0.42,1.08,0.044,0.115,0.3],[0.32,0.66,0.78,0.052,-0.095,2.1],[0.76,0.74,0.72,0.038,0.088,3.7],[0.22,0.24,0.62,0.042,0.102,5]];
+    const MS = [0,0x41,0x12,0x42,0x23,0x4123,0x13,0x43,0x43,0x13,0x1243,0x23,0x42,0x12,0x41,0];
+    const grid = new Float32Array(51 * 29);
+    const pts = Array.from({ length: 14 }, (_, i) => ({ x: 0.2 + Math.random() * 0.6, y: 0.2 + Math.random() * 0.6, vx: 0, vy: 0, ph: i, tr: [] }));
+    let W = 0, H = 0, mx = 0, my = 0, mIn = false, su = 0.7, sv = 0.45, ss = 0, bx = [0,0,0,0];
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), hr = hero.getBoundingClientRect(), tr = document.querySelector('.copy').getBoundingClientRect();
+      W = hero.clientWidth; H = hero.clientHeight; cvs.width = W * dpr; cvs.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bx = [tr.left - hr.left, tr.top - hr.top, tr.right - hr.left, tr.bottom - hr.top];
+    }
+    addEventListener('resize', resize); resize();
+    hero.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; mIn = true; });
+    hero.addEventListener('mouseleave', () => mIn = false);
+
+    const env = (x, y) => {
+      const dx = Math.max(0, bx[0] - x, x - bx[2]), dy = Math.max(0, bx[1] - y, y - bx[3]);
+      return dx > 28 || dy > 28 ? 1 : 0.44 + 0.56 * Math.min(1, Math.hypot(dx, dy) / 28);
+    };
+    const basin = (u, v, t) => {
+      let z = ss > 0.01 ? 0.96 * ss * Math.exp(-((u - su) ** 2 + (v - sv) ** 2) / 0.056) : 0;
+      for (const w of WELLS) z += w[2] * Math.exp(-((u - w[0] - Math.cos(t * w[4] + w[5]) * 0.062) ** 2 + (v - w[1] - Math.sin(t * w[4] * 1.12 + w[5]) * 0.062) ** 2) / (2 * w[3]));
+      return z;
+    };
+
+    requestAnimationFrame(function frame(ms) {
+      const t = ms * 0.001, cw = W / 50, ch = H / 28;
+      if (mIn) { su += (mx / W - su) * 0.075; sv += (my / H - sv) * 0.075; ss += (1 - ss) * 0.065; } else ss *= 0.96;
+      ctx.clearRect(0, 0, W, H);
+      for (let j = 0; j <= 28; j++) for (let i = 0; i <= 50; i++) grid[j * 51 + i] = basin(i / 50, j / 28, t);
+      [0.24, 0.4, 0.57, 0.75, 0.95, 1.16].forEach((iso, li) => {
+        const rgb = li >= 4 ? '194,65,12' : li >= 2 ? '30,67,110' : '132,126,114', pk = li >= 4 ? 0.33 : li >= 2 ? 0.25 : 0.18;
+        ctx.lineWidth = li >= 4 ? 1.35 : 1.08;
+        for (let j = 0; j < 28; j++) for (let i = 0; i < 50; i++) {
+          const r0 = j * 51, v0 = grid[r0+i], v1 = grid[r0+i+1], v2 = grid[r0+52+i], v3 = grid[r0+51+i];
+          let c = MS[(v0>=iso?1:0)|(v1>=iso?2:0)|(v2>=iso?4:0)|(v3>=iso?8:0)]; if (!c) continue;
+          const x0 = i * cw, x1 = x0 + cw, y0 = j * ch, y1 = y0 + ch;
+          const p = [[x0+((iso-v0)/(v1-v0||1e-5))*cw,y0],[x1,y0+((iso-v1)/(v2-v1||1e-5))*ch],[x0+((iso-v3)/(v2-v3||1e-5))*cw,y1],[x0,y0+((iso-v0)/(v3-v0||1e-5))*ch]];
+          ctx.strokeStyle = `rgba(${rgb},${(pk * env(x0 + cw * 0.5, y0 + ch * 0.5)).toFixed(3)})`;
+          ctx.beginPath(); for (; c; c >>= 8) { ctx.moveTo(...p[((c>>4)&15)-1]); ctx.lineTo(...p[(c&15)-1]); } ctx.stroke();
+        }
+      });
+      pts.forEach((p, idx) => {
+        const du = (basin(p.x+0.01,p.y,t)-basin(p.x-0.01,p.y,t))*50, dv = (basin(p.x,p.y+0.01,t)-basin(p.x,p.y-0.01,t))*50;
+        p.vx = p.vx * 0.915 + du * 0.00024; p.vy = p.vy * 0.915 + dv * 0.00024; p.x += p.vx; p.y += p.vy;
+        if (Math.hypot(p.vx, p.vy) < 1e-4 || p.x < 0.02 || p.x > 0.98 || p.y < 0.02 || p.y > 0.98) { p.x = 0.15 + Math.random()*0.7; p.y = 0.15 + Math.random()*0.7; p.vx = p.vy = 0; p.tr = []; }
+        p.tr.push([p.x * W, p.y * H]); if (p.tr.length > 16) p.tr.shift();
+        const rgb = idx % 3 ? '30,67,110' : '194,65,12';
+        for (let k = 1; k < p.tr.length; k++) { ctx.strokeStyle = `rgba(${rgb},${(k/p.tr.length*0.38*env(...p.tr[k])).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(...p.tr[k-1]); ctx.lineTo(...p.tr[k]); ctx.stroke(); }
+      });
+      requestAnimationFrame(frame);
+    });
+  </script>
+</body>
+</html>

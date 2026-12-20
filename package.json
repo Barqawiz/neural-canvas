@@ -1,0 +1,81 @@
+{
+  "name": "manifold-canvas",
+  "version": "0.1.0",
+  "description": "Zero-dependency HTML5 Canvas header simulation module: Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with configurable 01/02/03 switcher, How-To modal, and automatic DOM text protection.",
+  "keywords": [
+    "canvas",
+    "machine-learning",
+    "gradient-descent",
+    "marching-squares",
+    "loss-landscape",
+    "directed-acyclic-graph",
+    "dag",
+    "data-science",
+    "interactive-background",
+    "hero-animation",
+    "react",
+    "shadcn"
+  ],
+  "homepage": "https://barqawiz.github.io/manifold-canvas/",
+  "bugs": {
+    "url": "https://github.com/Barqawiz/manifold-canvas/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Barqawiz/manifold-canvas.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ahmad Albarqawi",
+    "url": "https://ahmadai.com"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/manifold-canvas.cjs",
+  "module": "./dist/manifold-canvas.mjs",
+  "types": "./dist/index.d.ts",
+  "jsdelivr": "./dist/manifold-canvas.min.js",
+  "unpkg": "./dist/manifold-canvas.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/manifold-canvas.mjs",
+      "require": "./dist/manifold-canvas.cjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.mjs",
+      "require": "./dist/core.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/core.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}

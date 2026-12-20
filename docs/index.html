@@ -62,25 +62,26 @@
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 22px 56px;
+      padding: 20px 24px 56px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 12px 16px;
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: 13px 18px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 14px;
       margin-bottom: 18px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 9px;
       font-family: var(--mono);
       font-size: 13px;
@@ -143,16 +144,16 @@
       border: 1px solid var(--line-strong);
       border-radius: 18px;
       background: var(--bg);
-      padding: 64px 36px 54px;
+      padding: 66px 38px 58px;
       margin-bottom: 18px;
       overflow: hidden;
-      min-height: 350px;
+      min-height: 360px;
       display: flex;
       align-items: center;
     }
 
     .stage-copy {
-      max-width: 560px;
+      max-width: 470px;
       position: relative;
       z-index: 2;
     }
@@ -169,34 +170,18 @@
 
     .stage h1 {
       font-family: var(--heading);
-      font-size: clamp(30px, 4.4vw, 48px);
-      line-height: 1.06;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.07;
       letter-spacing: -0.025em;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
     }
 
     .stage h1 span { color: var(--accent-primary); }
 
     .stage p {
-      margin: 0 0 20px;
-      font-size: 16px;
-      line-height: 1.58;
-      color: var(--ink-soft);
-    }
-
-    .stage-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
       color: var(--ink-soft);
     }
 
@@ -236,7 +221,18 @@
 
     @media (max-width: 880px) {
       .workbench { grid-template-columns: 1fr; }
-      .stage { padding: 58px 22px 40px; }
+      .wrap { padding: 14px 16px 44px; }
+      .topbar { padding: 14px 16px; gap: 12px; border-radius: 14px; }
+      .stage { padding: 60px 22px 46px; min-height: 330px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 12px 14px 38px; }
+      .topbar { padding: 12px 14px; gap: 10px; }
+      .brand-meta { display: none; }
+      .top-actions { gap: 6px; }
+      .pill-btn { padding: 6px 10px; font-size: 11px; }
+      .stage { padding: 58px 18px 40px; min-height: 310px; }
     }
 
     .panel {
@@ -493,16 +489,11 @@
         <span class="shield-tag">Protected Text Zone</span>
       </div>
       <div class="stage-copy">
-        <span class="eyebrow">Interactive AI &amp; ML Hero Backgrounds</span>
+        <span class="eyebrow">Graph Topologies on Canvas</span>
         <h1 id="demo-h1">Live AI simulations that <span>keep headlines readable.</span></h1>
         <p data-manifold-protect>
-          Switch between loss manifolds, multi-agent DAG flows, and agent consensus rings. Move your pointer across the hero or click empty space to trigger a wave.
+          Switch between loss manifolds, multi-agent DAG flows, and consensus rings. Move your pointer or click to interact.
         </p>
-        <div class="stage-badges" data-manifold-ignore>
-          <span class="chip">01 · Loss Manifold</span>
-          <span class="chip">02 · Multi-Agent DAG</span>
-          <span class="chip">03 · 6-Agent Ring</span>
-        </div>
       </div>
     </section>
 
@@ -516,13 +507,14 @@
 
         <div class="ctrl-group">
           <div class="ctrl-label">
-            <span>Enabled Topologies (01, 02, 03)</span>
-            <span>Min 1 visible enforced</span>
+            <span>Enabled Menu Items (01, 02, 03 &amp; How-To)</span>
+            <span>Min 1 topology enforced</span>
           </div>
           <div class="mode-checks" id="mode-checks">
-            <label class="check-pill"><input type="checkbox" value="manifold" checked /> 01 Loss Manifold</label>
-            <label class="check-pill"><input type="checkbox" value="dag" checked /> 02 Multi-Agent DAG</label>
-            <label class="check-pill"><input type="checkbox" value="ensemble" checked /> 03 6-Agent Ring</label>
+            <label class="check-pill"><input type="checkbox" data-topology value="manifold" checked /> 01 Loss Manifold</label>
+            <label class="check-pill"><input type="checkbox" data-topology value="dag" checked /> 02 Multi-Agent DAG</label>
+            <label class="check-pill"><input type="checkbox" data-topology value="ensemble" checked /> 03 6-Agent Ring</label>
+            <label class="check-pill"><input type="checkbox" id="chk-howto" checked /> ? How It Works</label>
           </div>
         </div>
 
@@ -533,7 +525,6 @@
           </div>
           <div class="ui-checks">
             <label class="check-pill"><input type="checkbox" id="chk-settings" checked /> Show Settings Pill</label>
-            <label class="check-pill"><input type="checkbox" id="chk-howto" checked /> Show How-To Popup</label>
             <label class="check-pill"><input type="checkbox" id="chk-interactive" checked /> Pointer Physics</label>
             <label class="check-pill"><input type="checkbox" id="chk-shield" /> Show Text Shield Box</label>
           </div>
@@ -598,7 +589,7 @@
     </div>
 
     <footer class="footer">
-      <span>Created by <a href="https://ahmadai.com" target="_blank" rel="noopener">Ahmad Albarqawi</a> · MIT License</span>
+      <span>MIT License</span>
       <div class="footer-links">
         <a href="https://github.com/Barqawiz/neural-canvas" target="_blank" rel="noopener">GitHub Repo ↗</a>
         <a href="https://www.intellinode.ai" target="_blank" rel="noopener">IntelliNode ↗</a>
@@ -685,7 +676,7 @@
     document.getElementById('btn-pulse').addEventListener('click', () => instance.pulse());
 
     // Mode checkboxes with minimum-1-visible lock
-    const modeInputs = Array.from(document.querySelectorAll('#mode-checks input[type="checkbox"]'));
+    const modeInputs = Array.from(document.querySelectorAll('#mode-checks input[data-topology]'));
     function syncModeLocks() {
       const checked = modeInputs.filter(i => i.checked);
       modeInputs.forEach(input => {

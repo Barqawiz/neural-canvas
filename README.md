@@ -116,6 +116,14 @@ npm test
 npm run build
 ```
 
+## Showcase
+
+Live websites using `neural-canvas`:
+
+- **[ahmadai.com](https://ahmadai.com)** · Applied AI Architect & Multi-Agent Research Portfolio
+
+Using `neural-canvas` on your site? Open a pull request editing `README.md` on `main` to add your showcase link here.
+
 ## License
 
 MIT

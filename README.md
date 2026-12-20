@@ -3,9 +3,9 @@
 <p align="center">
   <a href="https://barqawiz.github.io/neural-canvas/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-light.png" />
-      <img alt="neural-canvas interactive AI and ML hero backgrounds" src="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/social-preview-light.png" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/header-story-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/header-story-light.png" />
+      <img alt="neural-canvas: every line is a model learning" src="https://raw.githubusercontent.com/Barqawiz/neural-canvas/main/assets/media/header-story-light.png" width="100%" />
     </picture>
   </a>
 </p>

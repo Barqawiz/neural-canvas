@@ -18,7 +18,8 @@ Interactive AI and machine learning hero backgrounds for modern websites: **loss
 
 `neural-canvas` runs in zero-dependency HTML5 Canvas, automatically softens background lines behind your headlines so text stays easy to read, and includes a configurable `01/02/03` switcher plus a built-in "How It Works" popup.
 
-**Live Playground:** [https://barqawiz.github.io/neural-canvas/](https://barqawiz.github.io/neural-canvas/)
+**Live Playground:** [https://barqawiz.github.io/neural-canvas/](https://barqawiz.github.io/neural-canvas/)  
+**21st.dev Component:** [https://21st.dev/@iamspacecome/components/neural-canvas-hero](https://21st.dev/@iamspacecome/components/neural-canvas-hero)
 
 ## HTML (CDN Script)
 
@@ -87,7 +88,13 @@ export function Hero() {
 }
 ```
 
-Or add directly with the `shadcn` CLI:
+Or add directly with the `21st.dev` CLI ([view on 21st.dev](https://21st.dev/@iamspacecome/components/neural-canvas-hero)):
+
+```bash
+npx @21st-dev/cli add @iamspacecome/neural-canvas-hero
+```
+
+Or with the `shadcn` CLI:
 
 ```bash
 npx shadcn@latest add https://barqawiz.github.io/neural-canvas/r/neural-canvas.json

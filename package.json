@@ -1,28 +1,27 @@
 {
-  "name": "manifold-canvas",
+  "name": "neural-canvas",
   "version": "0.1.0",
-  "description": "Zero-dependency HTML5 Canvas header simulation module: Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with configurable 01/02/03 switcher, How-To modal, and automatic DOM text protection.",
+  "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
   "keywords": [
     "canvas",
+    "ai",
     "machine-learning",
-    "gradient-descent",
-    "marching-squares",
     "loss-landscape",
-    "directed-acyclic-graph",
+    "multi-agent",
     "dag",
     "data-science",
-    "interactive-background",
-    "hero-animation",
+    "hero-background",
+    "interactive-animation",
     "react",
     "shadcn"
   ],
-  "homepage": "https://barqawiz.github.io/manifold-canvas/",
+  "homepage": "https://barqawiz.github.io/neural-canvas/",
   "bugs": {
-    "url": "https://github.com/Barqawiz/manifold-canvas/issues"
+    "url": "https://github.com/Barqawiz/neural-canvas/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Barqawiz/manifold-canvas.git"
+    "url": "git+https://github.com/Barqawiz/neural-canvas.git"
   },
   "license": "MIT",
   "author": {
@@ -31,16 +30,16 @@
   },
   "sideEffects": false,
   "type": "module",
-  "main": "./dist/manifold-canvas.cjs",
-  "module": "./dist/manifold-canvas.mjs",
+  "main": "./dist/neural-canvas.cjs",
+  "module": "./dist/neural-canvas.mjs",
   "types": "./dist/index.d.ts",
-  "jsdelivr": "./dist/manifold-canvas.min.js",
-  "unpkg": "./dist/manifold-canvas.min.js",
+  "jsdelivr": "./dist/neural-canvas.min.js",
+  "unpkg": "./dist/neural-canvas.min.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/manifold-canvas.mjs",
-      "require": "./dist/manifold-canvas.cjs"
+      "import": "./dist/neural-canvas.mjs",
+      "require": "./dist/neural-canvas.cjs"
     },
     "./core": {
       "types": "./dist/core.d.ts",

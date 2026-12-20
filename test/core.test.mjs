@@ -6,14 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 import {
-  createManifoldCanvas,
+  createNeuralCanvas,
   DEFAULT_MODE_CONFIG,
   DEFAULT_REPO_URL,
   parseColor,
   renderTopologyDiagramSvg,
   resolveEnabledModes,
   VALID_MODES
-} from '../dist/manifold-canvas.mjs';
+} from '../dist/neural-canvas.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -25,7 +25,6 @@ test('resolveEnabledModes supports subsets and enforces minimum 1 visible mode',
   assert.deepEqual(resolveEnabledModes(), ['manifold', 'dag', 'ensemble']);
   assert.deepEqual(resolveEnabledModes(['manifold', 'ensemble']), ['manifold', 'ensemble']);
   assert.deepEqual(resolveEnabledModes({ manifold: false, dag: true, ensemble: false }), ['dag']);
-  // Minimum 1 visible mode enforced even when empty array or all-false map is passed
   assert.deepEqual(resolveEnabledModes([]), ['manifold']);
   assert.deepEqual(resolveEnabledModes([], 'ensemble'), ['ensemble']);
   assert.deepEqual(
@@ -49,7 +48,7 @@ test('core engine bundle stays below 5 KB gzipped', () => {
 });
 
 test('How-To modal defaults include SVG diagrams and footer repository link', () => {
-  assert.equal(DEFAULT_REPO_URL, 'https://github.com/Barqawiz/manifold-canvas');
+  assert.equal(DEFAULT_REPO_URL, 'https://github.com/Barqawiz/neural-canvas');
   for (const mode of VALID_MODES) {
     assert.ok(DEFAULT_MODE_CONFIG[mode].code);
     const svg = renderTopologyDiagramSvg(mode);
@@ -63,14 +62,14 @@ test('shadcn registry item and TypeScript declarations are emitted', () => {
     'dist/core.d.ts',
     'dist/ui.d.ts',
     'dist/react.d.ts',
-    'docs/r/manifold-canvas.json'
+    'docs/r/neural-canvas.json'
   ]) {
     assert.ok(existsSync(resolve(root, rel)), `Expected ${rel} to exist`);
   }
-  const regItem = JSON.parse(readFileSync(resolve(root, 'docs/r/manifold-canvas.json'), 'utf8'));
-  assert.equal(regItem.name, 'manifold-canvas');
+  const regItem = JSON.parse(readFileSync(resolve(root, 'docs/r/neural-canvas.json'), 'utf8'));
+  assert.equal(regItem.name, 'neural-canvas');
 });
 
-test('createManifoldCanvas throws outside browser DOM', () => {
-  assert.throws(() => createManifoldCanvas('#hero'), /browser DOM/);
+test('createNeuralCanvas throws outside browser DOM', () => {
+  assert.throws(() => createNeuralCanvas('#hero'), /browser DOM/);
 });

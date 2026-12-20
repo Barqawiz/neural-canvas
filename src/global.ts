@@ -1,15 +1,15 @@
 import {
-  createManifoldCanvas,
-  createManifoldCore,
+  createNeuralCanvas,
+  createNeuralCore,
   parseColor,
   resolveEnabledModes,
   VALID_MODES
 } from './index';
 
 export {
-  createManifoldCanvas as create,
-  createManifoldCanvas,
-  createManifoldCore,
+  createNeuralCanvas as create,
+  createNeuralCanvas,
+  createNeuralCore,
   parseColor,
   resolveEnabledModes,
   VALID_MODES

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import {
-  createManifoldCanvas,
+  createNeuralCanvas,
   DEFAULT_MODE_CONFIG,
   DEFAULT_REPO_LABEL,
   DEFAULT_REPO_URL,
@@ -8,33 +8,35 @@ import {
   renderTopologyDiagramSvg,
   resolveEnabledModes,
   type HowToConfig,
-  type ManifoldInstance,
   type ManifoldMode,
-  type ManifoldOptions,
   type ModeItemConfig,
-  type ModesInput
+  type ModesInput,
+  type NeuralCanvasInstance,
+  type NeuralCanvasOptions
 } from './index';
 
-export interface ManifoldCanvasProps extends Omit<ManifoldOptions, 'container'> {
+export interface NeuralCanvasProps extends Omit<NeuralCanvasOptions, 'container'> {
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
-  onReady?: (instance: ManifoldInstance) => void;
+  onReady?: (instance: NeuralCanvasInstance) => void;
 }
 
-export function ManifoldCanvas({
+export type ManifoldCanvasProps = NeuralCanvasProps;
+
+export function NeuralCanvas({
   className,
   style,
   children,
   onReady,
   ...options
-}: ManifoldCanvasProps) {
+}: NeuralCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const instanceRef = useRef<ManifoldInstance | null>(null);
+  const instanceRef = useRef<NeuralCanvasInstance | null>(null);
 
   useEffect(() => {
     if (!hostRef.current) return;
-    const inst = createManifoldCanvas(hostRef.current, options);
+    const inst = createNeuralCanvas(hostRef.current, options);
     instanceRef.current = inst;
     onReady?.(inst);
     return () => {
@@ -76,6 +78,8 @@ export function ManifoldCanvas({
   );
 }
 
+export const ManifoldCanvas = NeuralCanvas;
+
 export interface SimulationExplainerProps {
   open: boolean;
   onClose: () => void;
@@ -114,8 +118,8 @@ export function SimulationExplainer({
   if (!open) return null;
 
   const enabled = resolveEnabledModes(modes);
-  const title = howToConfig?.title || 'How the Header Simulations Work';
-  const kicker = howToConfig?.kicker || 'Mathematical Topologies';
+  const title = howToConfig?.title || 'How the Hero Simulations Work';
+  const kicker = howToConfig?.kicker || 'Data Science & Multi-Agent Concepts';
   const repoUrl = howToConfig?.repoUrl === false ? '' : (howToConfig?.repoUrl || DEFAULT_REPO_URL);
   const repoLabel = howToConfig?.repoLabel || DEFAULT_REPO_LABEL;
 
@@ -198,4 +202,4 @@ export function SimulationExplainer({
   );
 }
 
-export type { ManifoldInstance, ManifoldMode, ManifoldOptions, ModeItemConfig, HowToConfig, ModesInput };
+export type { NeuralCanvasInstance, NeuralCanvasOptions, ManifoldMode, ModeItemConfig, HowToConfig, ModesInput };

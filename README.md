@@ -1,25 +1,23 @@
-# manifold-canvas
+# neural-canvas
 
-[![npm version](https://img.shields.io/npm/v/manifold-canvas?style=flat-square)](https://www.npmjs.com/package/manifold-canvas)
-[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/manifold-canvas/badge)](https://www.jsdelivr.com/package/npm/manifold-canvas)
+[![npm version](https://img.shields.io/npm/v/neural-canvas?style=flat-square)](https://www.npmjs.com/package/neural-canvas)
+[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/neural-canvas/badge)](https://www.jsdelivr.com/package/npm/neural-canvas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 
-Zero-dependency HTML5 Canvas header module rendering three interactive mathematical topologies (`01` Marching-Squares SGD Loss Manifold, `02` Staged DAG, `03` Consensus Ring) with automatic DOM text readability protection, a collapsible `01/02/03` settings pill, and an optional How-To popup modal.
+Interactive AI and machine learning hero backgrounds for modern websites: **loss manifolds**, **multi-agent DAG flows**, and **agent consensus rings**.
 
-**Live Playground:** [https://barqawiz.github.io/manifold-canvas/](https://barqawiz.github.io/manifold-canvas/)
+`neural-canvas` runs in zero-dependency HTML5 Canvas, automatically softens background lines behind your headlines so text stays easy to read, and includes a configurable `01/02/03` switcher plus a built-in "How It Works" popup.
 
-## Install
+**Live Playground:** [https://barqawiz.github.io/neural-canvas/](https://barqawiz.github.io/neural-canvas/)
 
-```bash
-npm install manifold-canvas
-```
+## HTML (CDN Script)
 
-Or include directly via CDN (`<script>`):
+Drop into any static HTML page without a build step:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/manifold-canvas@latest/dist/manifold-canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/neural-canvas@latest/dist/neural-canvas.min.js"></script>
 <script>
-  ManifoldCanvas.create('#hero', {
+  NeuralCanvas.create('#hero', {
     mode: 'manifold',
     modes: ['manifold', 'dag', 'ensemble'],
     showSettings: true,
@@ -29,39 +27,43 @@ Or include directly via CDN (`<script>`):
 </script>
 ```
 
-## ESM / TypeScript
+## JavaScript & TypeScript (npm)
+
+```bash
+npm install neural-canvas
+```
 
 ```ts
-import { createManifoldCanvas } from 'manifold-canvas';
+import { createNeuralCanvas } from 'neural-canvas';
 
-const sim = createManifoldCanvas('#hero', {
+const sim = createNeuralCanvas('#hero', {
   mode: 'manifold',
-  modes: ['manifold', 'dag', 'ensemble'], // min 1 visible mode enforced
+  modes: ['manifold', 'dag', 'ensemble'], // keeps at least 1 mode visible
   showSettings: true,
   showHowTo: true,
   protectSelectors: ['h1', '.hero-subtitle']
 });
 
-// Runtime controls
+// Optional runtime controls
 sim.setMode('dag');
 sim.openHowTo();
 sim.pulse();
 ```
 
-If you only need the raw canvas engine without the settings UI or modal (`<5 KB` gzipped):
+If you only want the lightweight canvas animation without the settings pill or popup (`<5 KB` gzipped):
 
 ```ts
-import { createManifoldCore } from 'manifold-canvas/core';
+import { createNeuralCore } from 'neural-canvas/core';
 ```
 
-## React & shadcn
+## React & Next.js
 
 ```tsx
-import { ManifoldCanvas } from 'manifold-canvas/react';
+import { NeuralCanvas } from 'neural-canvas/react';
 
 export function Hero() {
   return (
-    <ManifoldCanvas
+    <NeuralCanvas
       mode="manifold"
       modes={['manifold', 'dag', 'ensemble']}
       showSettings={true}
@@ -69,33 +71,42 @@ export function Hero() {
       protectSelectors={['h1', 'p']}
     >
       <h1>Your Headline</h1>
-      <p>Readable copy with automatic contour softening behind text.</p>
-    </ManifoldCanvas>
+      <p>Readable hero copy over live AI simulations.</p>
+    </NeuralCanvas>
   );
 }
 ```
 
-Install into a `shadcn/ui` project:
+Or add directly with the `shadcn` CLI:
 
 ```bash
-npx shadcn@latest add https://barqawiz.github.io/manifold-canvas/r/manifold-canvas.json
+npx shadcn@latest add https://barqawiz.github.io/neural-canvas/r/neural-canvas.json
 ```
 
-## Key Options
+## Under the Hood
+
+Unlike generic particle backgrounds, each mode renders a real machine learning or multi-agent topology:
+
+- **`01` Loss Manifold (`manifold`):** Evaluates a 2D Gaussian-mixture loss landscape `L(θ)` with real-time Marching Squares contour extraction and momentum Stochastic Gradient Descent (SGD) particles stepping into the lowest-error valley as your pointer moves.
+- **`02` Multi-Agent DAG (`dag`):** Models a 5-stage forward Directed Acyclic Graph (`[3, 4, 5, 4, 2]`) with spring-tethered nodes and cubic Bezier signal routing.
+- **`03` Agent Consensus Ring (`ensemble`):** Models six specialist agent clusters cross-checking signals around a central verification hub, inspired by peer-reviewed IEEE clinical AI research.
+- **Automatic Text Protection:** Measures your `protectSelectors` elements via `ResizeObserver` and applies a smooth spatial alpha envelope (`textEnvelopeFactor`) so lines soften behind typography automatically.
+
+## Configuration Options
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `mode` | `'manifold'` | Initial active topology: `'manifold'`, `'dag'`, or `'ensemble'`. |
-| `modes` | `['manifold', 'dag', 'ensemble']` | Subset array or `{ manifold, dag, ensemble }` boolean map. At least 1 mode always stays active. |
+| `mode` | `'manifold'` | Initial active simulation: `'manifold'`, `'dag'`, or `'ensemble'`. |
+| `modes` | `['manifold', 'dag', 'ensemble']` | Array or `{ manifold, dag, ensemble }` boolean map. Enforces at least 1 visible mode. |
 | `showSettings` | `true` | Show or hide the floating `01/02/03` settings pill. |
-| `showHowTo` | `true` | Show or hide the How-To menu item and explanation modal. |
+| `showHowTo` | `true` | Show or hide the How-To menu item and explanation popup. |
 | `theme` | `'auto'` | `'auto'`, `'paper'` (light), or `'lab'` (dark). |
 | `colors` | Theme palette | Custom `{ primary, accent, line }` hex strings or `[r, g, b]` tuples. |
-| `protectSelectors` | `['h1', '[data-manifold-protect]']` | Child selectors whose bounding box softens canvas opacity for clear text contrast. |
-| `protectStrength` | `0.44` | Minimum opacity factor (`0..1`) directly behind protected text. |
-| `interactive` | `true` | Pointer attraction and click shockwave ripples. |
-| `reducedMotion` | `'auto'` | Respects `prefers-reduced-motion: reduce` when `'auto'`. |
-| `storageKey` | `undefined` | Optional `localStorage` key to persist the user's selected mode. |
+| `protectSelectors` | `['h1', '[data-manifold-protect]']` | Selectors inside the hero whose bounding box softens canvas opacity. |
+| `protectStrength` | `0.44` | Minimum opacity multiplier (`0..1`) directly behind protected text. |
+| `interactive` | `true` | Enable pointer attraction and click ripples. |
+| `reducedMotion` | `'auto'` | Respects OS `prefers-reduced-motion: reduce` when set to `'auto'`. |
+| `storageKey` | `undefined` | Optional `localStorage` key to remember the visitor's chosen mode. |
 
 ## Development
 

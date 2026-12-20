@@ -1,12 +1,14 @@
 import { type CSSProperties, type ReactNode } from 'react';
-import { type HowToConfig, type ManifoldInstance, type ManifoldMode, type ManifoldOptions, type ModeItemConfig, type ModesInput } from './index';
-export interface ManifoldCanvasProps extends Omit<ManifoldOptions, 'container'> {
+import { type HowToConfig, type ManifoldMode, type ModeItemConfig, type ModesInput, type NeuralCanvasInstance, type NeuralCanvasOptions } from './index';
+export interface NeuralCanvasProps extends Omit<NeuralCanvasOptions, 'container'> {
     className?: string;
     style?: CSSProperties;
     children?: ReactNode;
-    onReady?: (instance: ManifoldInstance) => void;
+    onReady?: (instance: NeuralCanvasInstance) => void;
 }
-export declare function ManifoldCanvas({ className, style, children, onReady, ...options }: ManifoldCanvasProps): import("react").JSX.Element;
+export type ManifoldCanvasProps = NeuralCanvasProps;
+export declare function NeuralCanvas({ className, style, children, onReady, ...options }: NeuralCanvasProps): import("react").JSX.Element;
+export declare const ManifoldCanvas: typeof NeuralCanvas;
 export interface SimulationExplainerProps {
     open: boolean;
     onClose: () => void;
@@ -16,4 +18,4 @@ export interface SimulationExplainerProps {
     howToConfig?: HowToConfig;
 }
 export declare function SimulationExplainer({ open, onClose, onSelectMode, modes, modeConfig, howToConfig }: SimulationExplainerProps): import("react").JSX.Element | null;
-export type { ManifoldInstance, ManifoldMode, ManifoldOptions, ModeItemConfig, HowToConfig, ModesInput };
+export type { NeuralCanvasInstance, NeuralCanvasOptions, ManifoldMode, ModeItemConfig, HowToConfig, ModesInput };

@@ -1,17 +1,17 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "manifold-canvas",
-  "homepage": "https://barqawiz.github.io/manifold-canvas/",
+  "name": "neural-canvas",
+  "homepage": "https://barqawiz.github.io/neural-canvas/",
   "items": [
     {
-      "name": "manifold-canvas",
+      "name": "neural-canvas",
       "type": "registry:component",
-      "title": "Manifold Canvas Header Module",
-      "description": "Zero-dependency HTML5 Canvas header simulation with Marching-Squares SGD loss manifolds, staged DAG pipelines, consensus rings, configurable 01/02/03 switcher, How-To modal, and automatic DOM text protection.",
-      "dependencies": ["manifold-canvas"],
+      "title": "Neural Canvas",
+      "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
+      "dependencies": ["neural-canvas"],
       "files": [
         {
-          "path": "components/ui/manifold-canvas.tsx",
+          "path": "components/ui/neural-canvas.tsx",
           "type": "registry:component"
         }
       ]

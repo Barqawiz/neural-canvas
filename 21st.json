@@ -1,10 +1,10 @@
 {
-  "name": "manifold-canvas",
-  "title": "Manifold Canvas",
-  "description": "Zero-dependency HTML5 Canvas hero background running Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with automatic headline protection.",
+  "name": "neural-canvas",
+  "title": "Neural Canvas",
+  "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
   "license": "MIT",
-  "website": "https://barqawiz.github.io/manifold-canvas/",
-  "repository": "https://github.com/Barqawiz/manifold-canvas",
-  "registry": "https://barqawiz.github.io/manifold-canvas/r/manifold-canvas.json",
-  "tags": ["canvas", "machine-learning", "gradient-descent", "dag", "background", "hero"]
+  "website": "https://barqawiz.github.io/neural-canvas/",
+  "repository": "https://github.com/Barqawiz/neural-canvas",
+  "registry": "https://barqawiz.github.io/neural-canvas/r/neural-canvas.json",
+  "tags": ["canvas", "ai", "machine-learning", "multi-agent", "dag", "hero-background"]
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "neural-canvas",
+  "type": "registry:component",
+  "title": "Neural Canvas Header Module",
+  "description": "Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.",
+  "dependencies": [
+    "neural-canvas"
+  ],
+  "files": [
+    {
+      "path": "components/ui/neural-canvas.tsx",
+      "type": "registry:component",
+      "content": "'use client';\n\nexport {\n  NeuralCanvas,\n  SimulationExplainer,\n  type NeuralCanvasProps,\n  type SimulationExplainerProps,\n  type NeuralCanvasInstance,\n  type ManifoldMode,\n  type NeuralCanvasOptions\n} from 'neural-canvas/react';\n"
+    }
+  ]
+}

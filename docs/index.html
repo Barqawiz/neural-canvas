@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>manifold-canvas · Interactive ML &amp; Graph Header Simulation</title>
+  <title>neural-canvas · Interactive AI &amp; ML Hero Backgrounds</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='7' fill='none' stroke='%237CA8D8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23E87246'/%3E%3C/svg%3E" />
-  <meta name="description" content="Zero-dependency HTML5 Canvas header module running Marching-Squares SGD loss manifolds, staged DAG pipelines, and consensus rings with automatic DOM text protection." />
+  <meta name="description" content="Interactive AI &amp; ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability." />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -476,14 +476,14 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>manifold-canvas</span>
+        <span>neural-canvas</span>
         <span class="brand-meta">Zero-Dep · Core &lt;5 KB gz · MIT</span>
       </div>
       <div class="top-actions">
         <button type="button" class="pill-btn" id="btn-open-howto">? How It Works</button>
         <button type="button" class="pill-btn" id="btn-pulse">Pulse Ripple</button>
         <button type="button" class="pill-btn" id="btn-theme">Graphite Lab</button>
-        <a class="pill-btn primary" href="https://github.com/Barqawiz/manifold-canvas" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill-btn primary" href="https://github.com/Barqawiz/neural-canvas" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </header>
 
@@ -493,15 +493,15 @@
         <span class="shield-tag">textEnvelopeFactor · Protected DOM Zone</span>
       </div>
       <div class="stage-copy">
-        <span class="eyebrow">Real ML &amp; Graph Topologies on 2D Canvas</span>
-        <h1 id="demo-h1">Mathematical hero backgrounds that <span>protect typography.</span></h1>
+        <span class="eyebrow">Interactive AI &amp; ML Hero Backgrounds</span>
+        <h1 id="demo-h1">Live AI simulations that <span>keep headlines readable.</span></h1>
         <p data-manifold-protect>
-          Switch between Marching-Squares SGD loss contours, 5-stage forward DAG pipelines, and 6-cluster consensus rings. Move your pointer across the canvas or click empty space to trigger a wave.
+          Switch between loss manifolds, multi-agent DAG flows, and agent consensus rings. Move your pointer across the hero or click empty space to trigger a wave.
         </p>
         <div class="stage-badges" data-manifold-ignore>
-          <span class="chip">01 · Loss Manifold ∇L(θ)</span>
-          <span class="chip">02 · Staged DAG</span>
-          <span class="chip">03 · Consensus Ring</span>
+          <span class="chip">01 · Loss Manifold</span>
+          <span class="chip">02 · Multi-Agent DAG</span>
+          <span class="chip">03 · 6-Agent Ring</span>
         </div>
       </div>
     </section>
@@ -521,8 +521,8 @@
           </div>
           <div class="mode-checks" id="mode-checks">
             <label class="check-pill"><input type="checkbox" value="manifold" checked /> 01 Loss Manifold</label>
-            <label class="check-pill"><input type="checkbox" value="dag" checked /> 02 Staged DAG</label>
-            <label class="check-pill"><input type="checkbox" value="ensemble" checked /> 03 Consensus Ring</label>
+            <label class="check-pill"><input type="checkbox" value="dag" checked /> 02 Multi-Agent DAG</label>
+            <label class="check-pill"><input type="checkbox" value="ensemble" checked /> 03 6-Agent Ring</label>
           </div>
         </div>
 
@@ -584,8 +584,8 @@
         </div>
 
         <div class="code-tabs" id="code-tabs">
-          <button type="button" class="code-tab active" data-tab="esm">ESM / npm</button>
-          <button type="button" class="code-tab" data-tab="cdn">CDN &lt;script&gt;</button>
+          <button type="button" class="code-tab active" data-tab="js">JavaScript / TypeScript</button>
+          <button type="button" class="code-tab" data-tab="cdn">HTML (CDN)</button>
           <button type="button" class="code-tab" data-tab="react">React</button>
           <button type="button" class="code-tab" data-tab="shadcn">shadcn CLI</button>
         </div>
@@ -600,7 +600,7 @@
     <footer class="footer">
       <span>Created by <a href="https://ahmadai.com" target="_blank" rel="noopener">Ahmad Albarqawi</a> · MIT License</span>
       <div class="footer-links">
-        <a href="https://github.com/Barqawiz/manifold-canvas" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a href="https://github.com/Barqawiz/neural-canvas" target="_blank" rel="noopener">GitHub Repo ↗</a>
         <a href="https://www.intellinode.ai" target="_blank" rel="noopener">IntelliNode ↗</a>
         <a href="https://ieeexplore.ieee.org/document/11177136" target="_blank" rel="noopener">IEEE Paper ↗</a>
       </div>
@@ -608,7 +608,7 @@
   </div>
 
   <script type="module">
-    import { createManifoldCanvas } from './dist/manifold-canvas.mjs';
+    import { createNeuralCanvas } from './dist/neural-canvas.mjs';
 
     const state = {
       modes: ['manifold', 'dag', 'ensemble'],
@@ -620,7 +620,7 @@
       speed: 1.0,
       contourOpacity: 1.0,
       protectStrength: 0.44,
-      codeTab: 'esm'
+      codeTab: 'js'
     };
 
     const PRESETS = {
@@ -629,7 +629,7 @@
       mono: { primary: '#575653', accent: '#181715' }
     };
 
-    const instance = createManifoldCanvas('#demo-hero', {
+    const instance = createNeuralCanvas('#demo-hero', {
       mode: 'manifold',
       modes: state.modes,
       showSettings: true,
@@ -806,17 +806,17 @@
     function renderCode() {
       const cfg = buildConfigSnippet();
       const out = document.getElementById('code-output');
-      if (state.codeTab === 'esm') {
-        out.textContent = `npm install manifold-canvas\n\nimport { createManifoldCanvas } from 'manifold-canvas';\n\nconst sim = createManifoldCanvas('#hero', ${cfg});`;
+      if (state.codeTab === 'js') {
+        out.textContent = `npm install neural-canvas\n\nimport { createNeuralCanvas } from 'neural-canvas';\n\nconst sim = createNeuralCanvas('#hero', ${cfg});`;
       } else if (state.codeTab === 'cdn') {
-        out.textContent = `<script src="https://cdn.jsdelivr.net/npm/manifold-canvas@latest/dist/manifold-canvas.min.js"><\/script>\n<script>\n  ManifoldCanvas.create('#hero', ${cfg});\n<\/script>`;
+        out.textContent = `<script src="https://cdn.jsdelivr.net/npm/neural-canvas@latest/dist/neural-canvas.min.js"><\/script>\n<script>\n  NeuralCanvas.create('#hero', ${cfg});\n<\/script>`;
       } else if (state.codeTab === 'react') {
         const modesProp = state.modes.length < 3 ? `\n      modes={[${state.modes.map(m => `'${m}'`).join(', ')}]}` : '';
         const setProp = !state.showSettings ? `\n      showSettings={false}` : '';
         const howProp = !state.showHowTo ? `\n      showHowTo={false}` : '';
-        out.textContent = `import { ManifoldCanvas } from 'manifold-canvas/react';\n\nexport function Hero() {\n  return (\n    <ManifoldCanvas\n      mode="${instance.getMode()}"${modesProp}${setProp}${howProp}\n      protectSelectors={['h1', 'p']}\n    >\n      <h1>Your Headline</h1>\n      <p>Readable hero copy over live contours.</p>\n    </ManifoldCanvas>\n  );\n}`;
+        out.textContent = `import { NeuralCanvas } from 'neural-canvas/react';\n\nexport function Hero() {\n  return (\n    <NeuralCanvas\n      mode="${instance.getMode()}"${modesProp}${setProp}${howProp}\n      protectSelectors={['h1', 'p']}\n    >\n      <h1>Your Headline</h1>\n      <p>Readable hero copy over live AI simulations.</p>\n    </NeuralCanvas>\n  );\n}`;
       } else {
-        out.textContent = `npx shadcn@latest add https://barqawiz.github.io/manifold-canvas/r/manifold-canvas.json`;
+        out.textContent = `npx shadcn@latest add https://barqawiz.github.io/neural-canvas/r/neural-canvas.json`;
       }
     }
 

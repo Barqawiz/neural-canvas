@@ -23,7 +23,11 @@ import {
   type ModesInput
 } from './ui';
 
-export interface ManifoldOptions extends Omit<ManifoldCoreOptions, 'allowedModes'> {
+export type NeuralMode = ManifoldMode;
+export type NeuralTheme = ManifoldTheme;
+export type NeuralColors = ManifoldColors;
+
+export interface NeuralCanvasOptions extends Omit<ManifoldCoreOptions, 'allowedModes'> {
   /**
    * Enabled topologies for the 01/02/03 switcher and How-To modal.
    * Accepts an array (e.g. ['manifold', 'dag']) or boolean map (e.g. { manifold: true, dag: true, ensemble: false }).
@@ -46,13 +50,15 @@ export interface ManifoldOptions extends Omit<ManifoldCoreOptions, 'allowedModes
   howToConfig?: HowToConfig;
 }
 
-export interface ManifoldInstance {
+export type ManifoldOptions = NeuralCanvasOptions;
+
+export interface NeuralCanvasInstance {
   readonly canvas: HTMLCanvasElement;
   readonly container: HTMLElement;
   getMode(): ManifoldMode;
   getEnabledModes(): ManifoldMode[];
   setMode(nextMode: ManifoldMode): void;
-  setOptions(next: Partial<ManifoldOptions>): void;
+  setOptions(next: Partial<NeuralCanvasOptions>): void;
   openHowTo(): void;
   closeHowTo(): void;
   getTextShieldBounds(): TextShieldBounds | null;
@@ -61,11 +67,13 @@ export interface ManifoldInstance {
   destroy(): void;
 }
 
-export function createManifoldCanvas(
+export type ManifoldInstance = NeuralCanvasInstance;
+
+export function createNeuralCanvas(
   target: HTMLCanvasElement | HTMLElement | string,
-  initial: ManifoldOptions = {}
-): ManifoldInstance {
-  let opts: ManifoldOptions = {
+  initial: NeuralCanvasOptions = {}
+): NeuralCanvasInstance {
+  let opts: NeuralCanvasOptions = {
     showSettings: true,
     showHowTo: true,
     peekOnLoad: true,
@@ -120,7 +128,7 @@ export function createManifoldCanvas(
     setMode(next: ManifoldMode) {
       core.setMode(next);
     },
-    setOptions(next: Partial<ManifoldOptions>) {
+    setOptions(next: Partial<NeuralCanvasOptions>) {
       opts = { ...opts, ...next };
       enabledModes = resolveEnabledModes(opts.modes, opts.mode || core.getMode());
       core.setCoreOptions({
@@ -154,6 +162,9 @@ export function createManifoldCanvas(
   };
 }
 
+export const createManifoldCanvas = createNeuralCanvas;
+export const createNeuralCore = createManifoldCore;
+
 export {
   createManifoldCore,
   parseColor,
@@ -179,4 +190,4 @@ export type {
   HowToConfig
 };
 
-export default createManifoldCanvas;
+export default createNeuralCanvas;

@@ -50,32 +50,32 @@ export const DEFAULT_MODE_CONFIG: Record<ManifoldMode, Required<Omit<ModeItemCon
     meta: '∇L(θ)',
     tag: '-∇L(θ)',
     descriptionHtml:
-      'Shows how a machine learning model optimizes parameters during training. Nested elevation rings map the loss surface: <strong>outer rings represent high error and the inner ring marks minimum loss L(θ)</strong>. Momentum particles step downhill into the lowest-error valley, and moving your pointer shifts that target valley live.'
+      'Shows how a machine learning model learns during training. The nested rings work like elevation lines on a map: <strong>outer rings represent high error and the inner ring marks the minimum loss L(θ)</strong>. Moving dots step downhill into that lowest-error valley, and moving your mouse moves that target valley across the page.'
   },
   dag: {
     code: '02',
-    label: 'Staged DAG',
+    label: 'Multi-Agent DAG',
     meta: 'Graph',
     tag: 'Graph',
     descriptionHtml:
-      'Models a <strong>Directed Acyclic Graph (DAG)</strong> pipeline where signals advance forward across five stages with zero cycles. Packets route left-to-right from input ingestion through parallel processing nodes, evaluation gates, and final output.',
+      'Models a <strong>Directed Acyclic Graph (DAG)</strong> pipeline where tasks move forward in stages with zero infinite loops. Signals pass left-to-right from input and retrieval (RAG) to parallel specialist agents, evaluation guardrails, and final output.',
     linkLabel: 'IntelliNode Flows ↗',
     linkUrl: 'https://www.intellinode.ai/docs/python/flows/get-started'
   },
   ensemble: {
     code: '03',
-    label: 'Consensus Ring',
+    label: '6-Agent Ring',
     meta: 'IEEE',
     tag: 'IEEE',
     descriptionHtml:
-      'Represents a collaborative <strong>6-cluster consensus ring</strong> from peer-reviewed ML research. Six specialist node clusters surround a central verification hub, cross-checking signals around the ring and reporting to the hub to verify predictions.',
+      'Represents a collaborative <strong>6-agent consensus architecture</strong> from peer-reviewed clinical AI research. Six specialist agent clusters surround a central governance hub, cross-checking signals around the ring and reporting to the hub to verify predictions.',
     linkLabel: 'IEEE CIBCB Paper ↗',
     linkUrl: 'https://ieeexplore.ieee.org/document/11177136'
   }
 };
 
-export const DEFAULT_REPO_URL = 'https://github.com/Barqawiz/manifold-canvas';
-export const DEFAULT_REPO_LABEL = 'Header animation module · github.com/Barqawiz/manifold-canvas ↗';
+export const DEFAULT_REPO_URL = 'https://github.com/Barqawiz/neural-canvas';
+export const DEFAULT_REPO_LABEL = 'Header animation module · github.com/Barqawiz/neural-canvas ↗';
 
 /**
  * Normalizes the enabled modes config and strictly guarantees at least 1 visible mode.
@@ -131,7 +131,7 @@ export function renderTopologyDiagramSvg(mode: ManifoldMode): string {
       <circle cx="146" cy="76" r="4.2" fill="var(--mc-accent)" />
       <circle cx="194" cy="60" r="5.2" fill="var(--mc-accent)" />
       <text x="11" y="114" fill="var(--mc-muted)" font-size="10.5" font-family="var(--mc-mono)">Input</text>
-      <text x="68" y="114" fill="var(--mc-muted)" font-size="10.5" font-family="var(--mc-mono)">Stages</text>
+      <text x="68" y="114" fill="var(--mc-muted)" font-size="10.5" font-family="var(--mc-mono)">Agents</text>
       <text x="133" y="114" fill="var(--mc-muted)" font-size="10.5" font-family="var(--mc-mono)">Eval</text>
       <text x="180" y="114" fill="var(--mc-ink)" font-size="10.5" font-family="var(--mc-mono)">Out</text>
     </svg>`;
@@ -155,7 +155,7 @@ export function renderTopologyDiagramSvg(mode: ManifoldMode): string {
   </svg>`;
 }
 
-const STYLE_ID = 'manifold-canvas-ui-styles';
+const STYLE_ID = 'neural-canvas-ui-styles';
 
 export function ensureUIStyles(): void {
   if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
@@ -470,8 +470,8 @@ export function mountHeaderUI(initial: HeaderUIOptions): HeaderUIController {
       return;
     }
 
-    const modalTitle = howTo.title || 'How the Header Simulations Work';
-    const modalKicker = howTo.kicker || 'Mathematical Topologies';
+    const modalTitle = howTo.title || 'How the Hero Simulations Work';
+    const modalKicker = howTo.kicker || 'Data Science & Multi-Agent Concepts';
     const repoUrl = howTo.repoUrl === false ? '' : (howTo.repoUrl || DEFAULT_REPO_URL);
     const repoLabel = howTo.repoLabel || DEFAULT_REPO_LABEL;
 

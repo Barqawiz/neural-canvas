@@ -11,6 +11,8 @@ const docsDistDir = resolve(root, 'docs/dist');
 const docsRegistryDir = resolve(root, 'docs/r');
 
 rmSync(distDir, { recursive: true, force: true });
+rmSync(docsDistDir, { recursive: true, force: true });
+rmSync(docsRegistryDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 mkdirSync(docsDistDir, { recursive: true });
 mkdirSync(docsRegistryDir, { recursive: true });
@@ -41,7 +43,7 @@ await build({
 // 3. Build unified header module (Canvas + configurable 01/02/03 settings + How-To modal)
 await build({
   entryPoints: [resolve(root, 'src/index.ts')],
-  outfile: resolve(distDir, 'manifold-canvas.mjs'),
+  outfile: resolve(distDir, 'neural-canvas.mjs'),
   bundle: true,
   format: 'esm',
   target: 'es2020',
@@ -50,7 +52,7 @@ await build({
 
 await build({
   entryPoints: [resolve(root, 'src/index.ts')],
-  outfile: resolve(distDir, 'manifold-canvas.cjs'),
+  outfile: resolve(distDir, 'neural-canvas.cjs'),
   bundle: true,
   format: 'cjs',
   target: 'es2020',
@@ -59,10 +61,10 @@ await build({
 
 await build({
   entryPoints: [resolve(root, 'src/global.ts')],
-  outfile: resolve(distDir, 'manifold-canvas.min.js'),
+  outfile: resolve(distDir, 'neural-canvas.min.js'),
   bundle: true,
   format: 'iife',
-  globalName: 'ManifoldCanvas',
+  globalName: 'NeuralCanvas',
   target: 'es2020',
   minify: true
 });
@@ -89,38 +91,38 @@ await build({
 });
 
 // 5. Sync browser bundles into docs/dist for GitHub Pages playground
-for (const file of ['core.mjs', 'manifold-canvas.mjs', 'manifold-canvas.min.js']) {
+for (const file of ['core.mjs', 'neural-canvas.mjs', 'neural-canvas.min.js']) {
   copyFileSync(resolve(distDir, file), resolve(docsDistDir, file));
 }
 
-// 6. Generate static shadcn registry item JSONs in docs/r/
+// 6. Generate static shadcn registry item JSON in docs/r/
 const shadcnCanvasComponent = `'use client';
 
 export {
-  ManifoldCanvas,
+  NeuralCanvas,
   SimulationExplainer,
-  type ManifoldCanvasProps,
+  type NeuralCanvasProps,
   type SimulationExplainerProps,
-  type ManifoldInstance,
+  type NeuralCanvasInstance,
   type ManifoldMode,
-  type ManifoldOptions
-} from 'manifold-canvas/react';
+  type NeuralCanvasOptions
+} from 'neural-canvas/react';
 `;
 
 writeFileSync(
-  resolve(docsRegistryDir, 'manifold-canvas.json'),
+  resolve(docsRegistryDir, 'neural-canvas.json'),
   JSON.stringify(
     {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-      name: 'manifold-canvas',
+      name: 'neural-canvas',
       type: 'registry:component',
-      title: 'Manifold Canvas Header Module',
+      title: 'Neural Canvas Header Module',
       description:
-        'Zero-dependency HTML5 Canvas header simulation with Marching-Squares SGD loss manifolds, staged DAG pipelines, consensus rings, configurable 01/02/03 switcher, How-To modal, and automatic DOM text protection.',
-      dependencies: ['manifold-canvas'],
+        'Interactive AI & ML hero backgrounds for modern websites: loss manifolds, multi-agent DAG flows, and agent consensus rings with automatic text readability.',
+      dependencies: ['neural-canvas'],
       files: [
         {
-          path: 'components/ui/manifold-canvas.tsx',
+          path: 'components/ui/neural-canvas.tsx',
           type: 'registry:component',
           content: shadcnCanvasComponent
         }
@@ -132,7 +134,7 @@ writeFileSync(
 );
 
 // 7. Report sizes and enforce <5 KB gzipped budget on core engine
-const targets = ['core.mjs', 'manifold-canvas.mjs', 'manifold-canvas.min.js', 'react.mjs'];
+const targets = ['core.mjs', 'neural-canvas.mjs', 'neural-canvas.min.js', 'react.mjs'];
 for (const name of targets) {
   const buf = readFileSync(resolve(distDir, name));
   const gz = gzipSync(buf, { level: 9 });

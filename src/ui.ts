@@ -75,7 +75,7 @@ export const DEFAULT_MODE_CONFIG: Record<ManifoldMode, Required<Omit<ModeItemCon
 };
 
 export const DEFAULT_REPO_URL = 'https://github.com/Barqawiz/neural-canvas';
-export const DEFAULT_REPO_LABEL = 'Header animation module · github.com/Barqawiz/neural-canvas ↗';
+export const DEFAULT_REPO_LABEL = 'Animation module · github.com/Barqawiz/neural-canvas ↗';
 
 /**
  * Normalizes the enabled modes config and strictly guarantees at least 1 visible mode.
@@ -211,6 +211,7 @@ html[data-surface="lab"], html[data-theme="dark"], html.dark {
   display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
   color: var(--mc-soft); transition: max-width 0.5s ease, opacity 0.32s ease;
 }
+.mc-tuner.open .mc-slip { max-width: 0 !important; opacity: 0 !important; transition: max-width 0.16s ease, opacity 0.1s ease; }
 .mc-tuner.peeking .mc-slip { max-width: 150px; opacity: 1; }
 @media (hover: hover) {
   .mc-tuner:not(.open) .mc-trigger:hover .mc-slip { max-width: 150px; opacity: 1; }
@@ -268,7 +269,16 @@ html[data-surface="lab"], html[data-theme="dark"], html.dark {
 .mc-head h3 { margin: 0; font-family: var(--mc-heading); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 .mc-close {
   font-family: var(--mc-mono); font-size: 10.5px; padding: 5px 10px; border-radius: 7px;
-  border: 1px solid var(--mc-line); background: var(--mc-bg); color: var(--mc-soft); cursor: pointer;
+  border: 1px solid var(--mc-line); background: var(--mc-bg); color: var(--mc-soft); cursor: pointer; flex-shrink: 0;
+}
+.mc-close-touch { display: none; }
+@media (pointer: coarse), (max-width: 680px) {
+  .mc-trigger { height: 30px; padding: 0 11px; }
+  .mc-opt, .mc-howto-btn { padding: 10px 10px; }
+  .mc-close { padding: 6px 11px; }
+  .mc-close-esc { display: none; }
+  .mc-close-touch { display: inline; }
+  .mc-repo-link { font-size: 10.5px; }
 }
 .mc-close:hover { border-color: var(--mc-primary); color: var(--mc-ink); }
 .mc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
@@ -511,7 +521,7 @@ export function mountHeaderUI(initial: HeaderUIOptions): HeaderUIController {
             <span class="mc-kicker">${modalKicker}</span>
             <h3>${modalTitle}</h3>
           </div>
-          <button type="button" class="mc-close" data-mc-close aria-label="Close guide">ESC</button>
+          <button type="button" class="mc-close" data-mc-close aria-label="Close guide"><span class="mc-close-esc">ESC</span><span class="mc-close-touch">Close</span></button>
         </div>
         <div class="mc-grid">${cardsHtml}</div>
         ${footerHtml}

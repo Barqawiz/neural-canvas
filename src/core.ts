@@ -545,6 +545,18 @@ export function createManifoldCore(
     { passive: true }
   );
   on('mouseleave', () => (mIn = false));
+  on(
+    'touchmove',
+    (e: TouchEvent) => {
+      if (o.interactive === false || !e.touches[0]) return;
+      const r = hostRect();
+      mx = e.touches[0].clientX - r.left;
+      my = e.touches[0].clientY - r.top;
+      mIn = true;
+    },
+    { passive: true }
+  );
+  on('touchend', () => (mIn = false), { passive: true });
   on('click', (e: MouseEvent) => {
     const ig = o.ignoreClickSelector ?? IGNORE;
     if (o.interactive === false || (ig && (e.target as Element)?.closest?.(ig))) return;

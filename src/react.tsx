@@ -143,7 +143,8 @@ export function SimulationExplainer({
             <h3>{title}</h3>
           </div>
           <button type="button" className="mc-close" onClick={onClose}>
-            ESC
+            <span className="mc-close-esc">ESC</span>
+            <span className="mc-close-touch">Close</span>
           </button>
         </div>
         <div className="mc-grid">

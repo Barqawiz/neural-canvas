@@ -42,7 +42,7 @@ export declare const DEFAULT_MODE_CONFIG: Record<ManifoldMode, Required<Omit<Mod
     linkUrl?: string;
 }>;
 export declare const DEFAULT_REPO_URL = "https://github.com/Barqawiz/neural-canvas";
-export declare const DEFAULT_REPO_LABEL = "Header animation module \u00B7 github.com/Barqawiz/neural-canvas \u2197";
+export declare const DEFAULT_REPO_LABEL = "Animation module \u00B7 github.com/Barqawiz/neural-canvas \u2197";
 /**
  * Normalizes the enabled modes config and strictly guarantees at least 1 visible mode.
  */

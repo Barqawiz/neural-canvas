@@ -94,11 +94,13 @@ Or add directly with the `21st.dev` CLI ([view on 21st.dev](https://21st.dev/@ia
 npx @21st-dev/cli add @iamspacecome/neural-canvas-hero
 ```
 
-Or with the `shadcn` CLI:
+Or with the `shadcn` CLI, straight from this repo ([GitHub registry](https://ui.shadcn.com/docs/registry/github)):
 
 ```bash
-npx shadcn@latest add https://barqawiz.github.io/neural-canvas/r/neural-canvas.json
+npx shadcn@latest add Barqawiz/neural-canvas/neural-canvas
 ```
+
+This installs the `neural-canvas` npm package and adds `components/ui/neural-canvas.tsx` to your project. To pin a version, add a tag or commit, for example `Barqawiz/neural-canvas/neural-canvas#main`.
 
 ## Under the Hood
 

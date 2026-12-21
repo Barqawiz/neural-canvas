@@ -96,18 +96,7 @@ for (const file of ['core.mjs', 'neural-canvas.mjs', 'neural-canvas.min.js']) {
 }
 
 // 6. Generate static shadcn registry item JSON in docs/r/
-const shadcnCanvasComponent = `'use client';
-
-export {
-  NeuralCanvas,
-  SimulationExplainer,
-  type NeuralCanvasProps,
-  type SimulationExplainerProps,
-  type NeuralCanvasInstance,
-  type ManifoldMode,
-  type NeuralCanvasOptions
-} from 'neural-canvas/react';
-`;
+const shadcnCanvasComponent = readFileSync(resolve(root, 'components/ui/neural-canvas.tsx'), 'utf8');
 
 writeFileSync(
   resolve(docsRegistryDir, 'neural-canvas.json'),

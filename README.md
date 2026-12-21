@@ -11,15 +11,17 @@
 </p>
 
 [![npm version](https://img.shields.io/npm/v/neural-canvas?style=flat-square)](https://www.npmjs.com/package/neural-canvas)
-[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/neural-canvas/badge)](https://www.jsdelivr.com/package/npm/neural-canvas)
+[![jsDelivr](https://img.shields.io/badge/jsDelivr-CDN-e84d3d?style=flat-square&logo=jsdelivr&logoColor=white)](https://www.jsdelivr.com/package/npm/neural-canvas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/Barqawiz/neural-canvas/blob/main/LICENSE)
 
 Interactive AI and machine learning hero backgrounds for modern websites: **loss manifolds**, **multi-agent DAG flows**, and **agent consensus rings**.
 
-`neural-canvas` runs in zero-dependency HTML5 Canvas, automatically softens background lines behind your headlines so text stays easy to read, and includes a configurable `01/02/03` switcher plus a built-in "How It Works" popup.
+`neural-canvas` runs in zero-dependency HTML5 Canvas, automatically softens background lines behind your headlines so text stays easy to read, and includes a configurable switcher plus a built-in "How It Works" popup.
 
-**Live Playground:** [https://barqawiz.github.io/neural-canvas/](https://barqawiz.github.io/neural-canvas/)  
-**21st.dev Component:** [https://21st.dev/@iamspacecome/components/neural-canvas-hero](https://21st.dev/@iamspacecome/components/neural-canvas-hero)
+| Try it | Link |
+| --- | --- |
+| Live Playground | [Open the playground](https://barqawiz.github.io/neural-canvas/) |
+| 21st.dev Component | [View on 21st.dev](https://21st.dev/@iamspacecome/components/neural-canvas-hero) |
 
 ## HTML (CDN Script)
 

@@ -92,6 +92,8 @@ export function Hero() {
 }
 ```
 
+> In Next.js App Router, add `'use client'` at the top of the file, and give `<NeuralCanvas>` a height via `className` or `style` (for example `min-h-[520px]`).
+
 Or add directly with the `21st.dev` CLI ([view on 21st.dev](https://21st.dev/@iamspacecome/components/neural-canvas-hero)):
 
 ```bash

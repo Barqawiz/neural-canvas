@@ -40,7 +40,7 @@ Drop into any static HTML page without a build step:
 </script>
 ```
 
-> Make sure your page has a matching container element such as `<div id="hero">` or `<section id="hero">` (or replace `'#hero'` with any CSS selector or DOM element).
+> Make sure your page has a matching container element such as `<div id="hero">` or `<section id="hero">`.
 
 ## JavaScript & TypeScript (npm)
 
